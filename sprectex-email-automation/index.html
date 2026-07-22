@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprectex AI - Email Automation Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/sprectex-logo.png" alt="Sprectex AI" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">SPRECTEX AI</span>
+          <span class="brand-sub">Email Automation</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">01</span> Admin Home
+        </button>
+        <button class="nav-item" data-view="admin">
+          <span class="nav-icon">02</span> Admin Panel
+        </button>
+        <button class="nav-item" data-view="campaigns">
+          <span class="nav-icon">03</span> Campaigns
+        </button>
+        <button class="nav-item" data-view="prospects">
+          <span class="nav-icon">04</span> Prospects / CSV
+        </button>
+        <button class="nav-item" data-view="ai-compose">
+          <span class="nav-icon">05</span> AI Compose
+        </button>
+        <button class="nav-item" data-view="sequences">
+          <span class="nav-icon">06</span> Sequences
+        </button>
+        <button class="nav-item" data-view="schedule">
+          <span class="nav-icon">07</span> Scheduling
+        </button>
+        <button class="nav-item" data-view="agents">
+          <span class="nav-icon">08</span> AI Agents
+        </button>
+        <button class="nav-item" data-view="followups">
+          <span class="nav-icon">09</span> Follow-Ups
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-icon">10</span> Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="demo-badge">LIVE DEMO</div>
+        <p>Select sending domain and from-email in Admin Panel.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Admin Home</h1>
+          <p id="page-subtitle">Live email outreach insights for Sprectex AI</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btn-menu">Menu</button>
+          <button class="btn btn-primary" data-view-jump="campaigns">+ New Campaign</button>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Floating open buttons -->
+  <div class="float-actions" id="float-actions">
+    <button class="float-btn" id="btn-open-assist" title="Open AI Assist">AI Assist</button>
+  </div>
+
+  <!-- Chatbot + Compose Email (close closes BOTH) -->
+  <div class="assist-overlay hidden" id="assist-overlay">
+    <div class="assist-backdrop" id="assist-backdrop"></div>
+    <div class="assist-shell" role="dialog" aria-label="AI Assist and Compose Email">
+      <div class="assist-header">
+        <div>
+          <strong>AI Assist + Compose Email</strong>
+          <span>Close dismisses both panels</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-close-assist" type="button">Close</button>
+      </div>
+      <div class="assist-panels">
+        <section class="assist-panel chatbot-panel" id="chatbot-panel">
+          <div class="panel-title-row">
+            <h3>AI Chatbot</h3>
+            <span class="badge badge-live">Online</span>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-bubble bot">
+              Hello. I am the Sprectex AI assistant. Ask me about campaigns, domains, or composing emails.
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask about campaigns, domains, follow-ups..." />
+            <button class="btn btn-primary btn-sm" id="btn-chat-send" type="button">Send</button>
+          </div>
+        </section>
+
+        <section class="assist-panel compose-panel" id="compose-panel">
+          <div class="panel-title-row">
+            <h3>Compose Email</h3>
+            <span class="badge badge-warm">Draft</span>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>From</label>
+              <select id="compose-from"></select>
+            </div>
+            <div>
+              <label>To</label>
+              <input id="compose-to" type="email" placeholder="prospect@company.com" />
+            </div>
+            <div>
+              <label>Subject</label>
+              <input id="compose-subject" type="text" placeholder="Email subject" />
+            </div>
+            <div>
+              <label>Message</label>
+              <textarea id="compose-body" placeholder="Write your email..."></textarea>
+            </div>
+            <div class="pill-row">
+              <button class="btn btn-outline btn-sm" id="btn-compose-ai" type="button">Fill with AI</button>
+              <button class="btn btn-primary btn-sm" id="btn-compose-send" type="button">Send Demo Email</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

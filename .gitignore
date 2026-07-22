@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / env
+.env
+.env.*
+*.pem
+credentials.json
+
+# Large / local-only assets
+*.mp4
+*.pt
+*.weights
+*.onnx
+
+# Temp
+*.log
+*.tmp
+.cache/
